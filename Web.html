@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Riski Web Studio - Jasa pembuatan website profesional untuk UKM, Company Profile, Landing Page, E-commerce, dan Web Proposal. Bergaransi & support 24/7.">
+  <title>Riski Web Studio | Partner Digital Bisnis Anda</title>
+  <!-- Google Fonts + Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Swiper CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0a0f1c;
+      color: #eef2ff;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+      transition: background 0.3s, color 0.3s;
+    }
+    /* Custom Scrollbar premium */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #111827; border-radius: 10px; }
+    ::-webkit-scrollbar-thumb { background: #3b82f6; border-radius: 10px; }
+    ::-webkit-scrollbar-thumb:hover { background: #2563eb; }
+
+    /* Light Mode (opsional, tetap support) */
+    body.light-mode {
+      background: #f8fafc;
+      color: #0f172a;
+    }
+    body.light-mode .navbar,
+    body.light-mode .card,
+    body.light-mode .process-step,
+    body.light-mode .contact-wrapper,
+    body.light-mode .case-card,
+    body.light-mode .faq-item {
+      background: #ffffff;
+      border-color: #e2e8f0;
+      color: #0f172a;
+    }
+    body.light-mode .text-muted { color: #475569; }
+    body.light-mode .section-title { background: linear-gradient(135deg, #0f172a, #2563eb); background-clip: text; -webkit-background-clip: text; }
+
+    :root {
+      --primary: #3b82f6;
+      --primary-dark: #2563eb;
+      --accent: #8b5cf6;
+      --bg-card: #111827;
+      --border: #1e293b;
+    }
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+    section { padding: 80px 0; }
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, #ffffff, #3b82f6);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .section-sub {
+      text-align: center;
+      color: #94a3b8;
+      max-width: 700px;
+      margin: 0 auto 48px auto;
+      font-size: 1.1rem;
+    }
+    /* Navbar */
+    .navbar {
+      background: rgba(10, 15, 28, 0.95);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(59,130,246,0.2);
+      padding: 18px 0;
+    }
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      align-items: center;
+      list-style: none;
+    }
+    .nav-links a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.2s;
+    }
+    .nav-links a:hover { color: var(--primary); }
+    .nav-cta {
+      background: var(--primary);
+      color: white !important;
+      padding: 8px 24px;
+      border-radius: 40px;
+    }
+    .menu-toggle { display: none; font-size: 1.8rem; cursor: pointer; color: var(--primary); }
+    .theme-toggle { background: none; border: none; font-size: 1.3rem; cursor: pointer; color: var(--primary); margin-left: 20px; }
+    /* Hero */
+    .hero {
+      padding: 100px 0;
+      background: radial-gradient(ellipse at 70% 30%, rgba(59,130,246,0.15), transparent 70%);
+    }
+    .hero-grid {
+      display: flex;
+      align-items: center;
+      gap: 60px;
+      flex-wrap: wrap;
+    }
+    .hero-content { flex: 1; }
+    .hero-badge {
+      background: rgba(59,130,246,0.2);
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      color: #3b82f6;
+      margin-bottom: 24px;
+    }
+    .hero-content h1 {
+      font-size: 3.6rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 24px;
+    }
+    .hero-highlight { color: var(--primary); }
+    .btn-primary, .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 32px;
+      border-radius: 60px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 4px 14px rgba(59,130,246,0.4);
+    }
+    .btn-primary:hover { background: var(--primary-dark); transform: translateY(-3px); }
+    .btn-outline {
+      border: 1.5px solid var(--primary);
+      color: var(--primary);
+    }
+    .btn-outline:hover { background: rgba(59,130,246,0.1); transform: translateY(-3px); }
+    .hero-stats { display: flex; gap: 40px; margin-top: 48px; }
+    .stat-item h3 { font-size: 2rem; font-weight: 800; color: var(--primary); }
+    .hero-visual i { font-size: 14rem; color: rgba(59,130,246,0.15); filter: drop-shadow(0 0 20px rgba(59,130,246,0.3)); }
+    /* Cards umum */
+    .card {
+      background: #111827;
+      border: 1px solid #1e293b;
+      border-radius: 28px;
+      padding: 32px;
+      transition: all 0.3s;
+    }
+    .card:hover { transform: translateY(-6px); border-color: var(--primary); }
+    /* Layanan grid */
+    .services-grid, .process-grid, .case-grid, .partner-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 32px;
+      margin-top: 20px;
+    }
+    .service-icon { font-size: 2.5rem; color: var(--primary); margin-bottom: 20px; }
+    /* Proses kerja */
+    .process-step {
+      text-align: center;
+      background: #111827;
+      padding: 32px 20px;
+      border-radius: 28px;
+      border: 1px solid #1e293b;
+    }
+    .step-number {
+      width: 50px;
+      height: 50px;
+      background: var(--primary);
+      color: white;
+      border-radius: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin: 0 auto 20px;
+    }
+    /* Case Study */
+    .case-card {
+      background: #111827;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid #1e293b;
+    }
+    .case-img {
+      height: 180px;
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      color: var(--primary);
+    }
+    .case-info { padding: 24px; }
+    .result-badge {
+      background: rgba(59,130,246,0.2);
+      color: #3b82f6;
+      padding: 4px 12px;
+      border-radius: 30px;
+      font-size: 0.7rem;
+      display: inline-block;
+      margin-top: 12px;
+    }
+    /* Partner & Klien */
+    .partner-grid {
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      text-align: center;
+    }
+    .partner-logo {
+      background: #1e293b;
+      padding: 20px;
+      border-radius: 20px;
+      font-weight: 700;
+      color: #cbd5e1;
+    }
+    /* FAQ & Footer */
+    .faq-item {
+      background: #111827;
+      border: 1px solid #1e293b;
+      border-radius: 20px;
+      margin-bottom: 16px;
+      cursor: pointer;
+    }
+    .faq-question {
+      padding: 20px 24px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+    }
+    .faq-answer { padding: 0 24px 20px; display: none; color: #94a3b8; }
+    .faq-item.active .faq-answer { display: block; }
+    /* Estimator */
+    .estimator {
+      background: #111827;
+      border-radius: 28px;
+      padding: 32px;
+      margin-top: 30px;
+    }
+    .price-result { font-size: 2rem; font-weight: 800; color: var(--primary); margin: 20px 0; }
+    /* Footer */
+    footer {
+      background: #030712;
+      padding: 60px 0 30px;
+      border-top: 1px solid #1e293b;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+    .social-icons a {
+      color: #94a3b8;
+      font-size: 1.4rem;
+      margin-right: 20px;
+      transition: 0.2s;
+    }
+    .social-icons a:hover { color: var(--primary); transform: translateY(-3px); }
+    .whatsapp-float {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #25D366;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      color: white;
+      z-index: 999;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    }
+    .hidden { opacity: 0; transform: translateY(40px); transition: all 0.7s; }
+    .show { opacity: 1; transform: translateY(0); }
+    @media (max-width: 768px) {
+      .menu-toggle { display: block; }
+      .nav-links {
+        position: fixed; top: 70px; left: -100%; width: 70%; height: 100vh;
+        background: #0a0f1c; flex-direction: column; padding: 40px; transition: 0.3s;
+      }
+      .nav-links.active { left: 0; }
+      .hero-content h1 { font-size: 2.4rem; }
+    }
+  </style>
+</head>
+<body>
+<nav class="navbar">
+  <div class="container nav-container">
+    <div class="logo">Riski<span style="color:#3b82f6;">Web</span>Studio</div>
+    <div class="menu-toggle" id="mobile-menu"><i class="fas fa-bars"></i></div>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#home">Beranda</a></li><li><a href="#services">Layanan</a></li><li><a href="#case">Studi Kasus</a></li><li><a href="#process">Proses</a></li><li><a href="#contact" class="nav-cta">Konsultasi</a></li>
+    </ul>
+    <button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></button>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section id="home" class="hero">
+  <div class="container hero-grid">
+    <div class="hero-content">
+      <div class="hero-badge"><i class="fas fa-medal"></i> Trusted by 70+ Businesses</div>
+      <h1>Transformasi Digital <span class="hero-highlight">Bisnis Anda</span> Mulai dari Sini</h1>
+      <p style="color:#94a3b8; margin-bottom: 32px;">Website profesional, performa tinggi, dan bergaransi. Solusi untuk UKM, Perusahaan, hingga Lembaga.</p>
+      <div class="btn-group">
+        <a href="https://wa.me/6287852243594" class="btn-primary" target="_blank"><i class="fab fa-whatsapp"></i> Konsultasi Gratis</a>
+        <a href="#case" class="btn-outline"><i class="fas fa-chart-line"></i> Lihat Hasil Klien</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item"><h3>70+</h3><p>Proyek Selesai</p></div>
+        <div class="stat-item"><h3>98%</h3><p>Klien Puas</p></div>
+        <div class="stat-item"><h3>24/7</h3><p>Support Prioritas</p></div>
+      </div>
+    </div>
+    <div class="hero-visual"><i class="fas fa-chalkboard-user"></i></div>
+  </div>
+</section>
+
+<!-- Layanan -->
+<section id="services"><div class="container"><h2 class="section-title">Layanan Unggulan</h2><div class="services-grid"><div class="card hidden"><i class="fas fa-store service-icon"></i><h3>Website UKM</h3><p>Mulai Rp1.500.000. Cepat, modern, & SEO friendly.</p></div><div class="card hidden"><i class="fas fa-file-alt service-icon"></i><h3>Web Proposal</h3><p>Landing page profesional untuk tender & pitching.</p></div><div class="card hidden"><i class="fas fa-paintbrush-pencil service-icon"></i><h3>Web Designer</h3><p>Desain UI/UX custom, berbasis riset pengguna.</p></div><div class="card hidden"><i class="fas fa-cart-shopping service-icon"></i><h3>Toko Online</h3><p>E-commerce + payment gateway, siap jualan.</p></div><div class="card hidden"><i class="fas fa-chart-line service-icon"></i><h3>SEO & Performance</h3><p>Optimasi kecepatan & peringkat Google.</p></div><div class="card hidden"><i class="fas fa-shield-alt service-icon"></i><h3>Maintenance + Garansi</h3><p>Garansi 3 bulan & dukungan teknis.</p></div></div></div></section>
+
+<!-- Studi Kasus (Social Proof kuat) -->
+<section id="case"><div class="container"><h2 class="section-title">Studi Kasus & Hasil Nyata</h2><div class="section-sub">Lihat bagaimana website meningkatkan bisnis klien kami</div><div class="case-grid"><div class="case-card hidden"><div class="case-img"><i class="fas fa-chart-simple"></i></div><div class="case-info"><h4>UKM Batik Indah</h4><p>Website company profile + katalog produk. Traffic naik 210% dalam 3 bulan, penjualan online meningkat 45%.</p><div class="result-badge"><i class="fas fa-trend-up"></i> +210% traffic</div></div></div><div class="case-card hidden"><div class="case-img"><i class="fas fa-file-signature"></i></div><div class="case-info"><h4>Proyek Smart City</h4><p>Web proposal interaktif membantu klien memenangkan tender pemerintah senilai Rp2.5M.</p><div class="result-badge"><i class="fas fa-trophy"></i> Won tender</div></div></div><div class="case-card hidden"><div class="case-img"><i class="fas fa-store"></i></div><div class="case-info"><h4>Fashion UMKM</h4><p>Migrasi ke toko online modern, omzet meningkat 3x lipat dalam 6 bulan.</p><div class="result-badge"><i class="fas fa-chart-line"></i> +200% omzet</div></div></div></div></div></section>
+
+<!-- Proses Kerja Profesional -->
+<section id="process"><div class="container"><h2 class="section-title">Metodologi Kerja</h2><div class="section-sub">4 langkah transparan menuju website impian</div><div class="process-grid"><div class="process-step hidden"><div class="step-number">1</div><h3>Discovery & Brief</h3><p>Kami pahami tujuan bisnis, target audiens, dan kebutuhan teknis.</p></div><div class="process-step hidden"><div class="step-number">2</div><h3>Desain & Prototype</h3><p>Membuat wireframe & desain UI/UX, Anda beri masukan.</p></div><div class="process-step hidden"><div class="step-number">3</div><h3>Development & QA</h3><p>Coding, pengujian kecepatan, keamanan, dan responsif.</p></div><div class="process-step hidden"><div class="step-number">4</div><h3>Launch & Support</h3><p>Go live, pelatihan singkat, dan garansi 3 bulan.</p></div></div></div></section>
+
+<!-- Partner & Klien (Trust signal) -->
+<section><div class="container"><h2 class="section-title">Dipercaya Oleh</h2><div class="partner-grid"><div class="partner-logo">PT. Nusantara Digital</div><div class="partner-logo">CV. Kreatif Mandiri</div><div class="partner-logo">Yayasan Pendidikan</div><div class="partner-logo">UKM Fashion Lokal</div><div class="partner-logo">Startup Edukasi</div></div></div></section>
+
+<!-- Estimator Harga -->
+<section id="estimator"><div class="container"><h2 class="section-title">Estimasi Harga Website</h2><div class="estimator hidden"><div class="estimator-option" style="margin-bottom:20px"><label>Tipe Website: <select id="tipe"><option value="ukm">UKM / Company Profile (Rp1.5jt)</option><option value="proposal">Web Proposal (Rp2jt)</option><option value="toko">Toko Online (Rp3.5jt)</option></select></label></div><div><label><input type="checkbox" id="seo"> SEO Optimasi (+Rp500rb)</label> <label><input type="checkbox" id="responsive"> Desain Ekstra Responsif (+Rp300rb)</label></div><div class="price-result">Estimasi: <span id="estimasiPrice">Rp1.500.000</span></div><a href="https://wa.me/6287852243594?text=Halo%2C%20saya%20tertarik%20dengan%20layanan%20website" class="btn-primary" target="_blank">Konsultasi Sekarang</a></div></div></section>
+
+<!-- FAQ -->
+<section id="faq"><div class="container"><h2 class="section-title">Pertanyaan Umum</h2><div class="faq-list"><div class="faq-item hidden"><div class="faq-question">Berapa lama pengerjaan? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">Rata-rata 7-14 hari kerja tergantung kompleksitas fitur.</div></div><div class="faq-item hidden"><div class="faq-question">Apakah ada garansi? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">Ya, kami memberikan garansi 3 bulan untuk bug & revisi minor.</div></div><div class="faq-item hidden"><div class="faq-question">Apakah termasuk hosting & domain? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">Untuk pakai tertentu sudah termasuk free hosting 1 tahun. Domain bisa dibantu.</div></div></div></div></section>
+
+<!-- Kontak & Call to Action -->
+<section id="contact"><div class="container"><h2 class="section-title">Siap Memulai Proyek Anda?</h2><div class="contact-wrapper" style="display:flex; flex-wrap:wrap; gap:40px; background:#111827; border-radius:32px; padding:40px;"><div class="contact-info" style="flex:1"><h3>Hubungi Tim Kami</h3><p style="color:#94a3b8; margin-bottom:20px;">Kami akan merespon dalam <strong>< 1 jam</strong> kerja.</p><div><i class="fab fa-whatsapp"></i> 0878-5224-3594 <button id="copyWaBtn" style="background:#3b82f6; border:none; border-radius:20px; padding:4px 12px; margin-left:10px;">Salin</button></div><div><i class="fab fa-instagram"></i> @iiniriski_</div><div><i class="fab fa-linkedin"></i> Riski Andrian</div><div><i class="fas fa-envelope"></i> piterandrian22@gmail.com</div><div class="social-icons" style="margin-top:24px"><a href="https://www.instagram.com/iiniriski_" target="_blank"><i class="fab fa-instagram"></i></a><a href="https://www.linkedin.com/in/riski-andrian-276ab3221" target="_blank"><i class="fab fa-linkedin"></i></a><a href="https://github.com/piterandrian" target="_blank"><i class="fab fa-github"></i></a></div></div><div class="contact-form" style="flex:1"><form id="contactForm"><input type="text" id="name" placeholder="Nama Anda" required style="width:100%; padding:12px; margin-bottom:12px; background:#0f172a; border:1px solid #1e293b; border-radius:16px;"><input type="email" id="email" placeholder="Email" required style="width:100%; padding:12px; margin-bottom:12px;"><textarea id="message" rows="4" placeholder="Ceritakan kebutuhan website Anda..." style="width:100%; padding:12px; background:#0f172a; border-radius:16px;"></textarea><button type="submit" class="btn-primary" style="width:100%; margin-top:12px;"><i class="fab fa-whatsapp"></i> Kirim via WhatsApp</button></form></div></div></div></section>
+
+<!-- Footer -->
+<footer><div class="container"><div class="footer-grid"><div><h3>Riski Web Studio</h3><p style="color:#94a3b8;">Partner Digital untuk UKM & Perusahaan</p></div><div><h4>Tautan</h4><p><a href="#home" style="color:#94a3b8;">Beranda</a><br><a href="#services" style="color:#94a3b8;">Layanan</a><br><a href="#case" style="color:#94a3b8;">Studi Kasus</a></p></div><div><h4>Legal</h4><p>Garansi 3 bulan<br>Kebijakan Privasi</p></div><div><h4>Kontak</h4><p>0878-5224-3594<br>piterandrian22@gmail.com</p></div></div><div class="copyright" style="text-align:center; border-top:1px solid #1e293b; padding-top:24px;">&copy; 2026 Riski Web Studio — Membantu Bisnis Tumbuh Lewat Digital</div></div></footer>
+<a href="https://wa.me/6287852243594" class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+<!-- Swiper JS & Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+  // Dark/Light mode
+  const themeToggle = document.getElementById('themeToggle');
+  themeToggle.addEventListener('click', () => {
+    document.body.classList.toggle('light-mode');
+    const icon = themeToggle.querySelector('i');
+    if(document.body.classList.contains('light-mode')) icon.classList.replace('fa-moon','fa-sun');
+    else icon.classList.replace('fa-sun','fa-moon');
+  });
+  // Mobile menu
+  const menuToggle = document.getElementById('mobile-menu');
+  const navLinks = document.getElementById('nav-links');
+  menuToggle.addEventListener('click', () => navLinks.classList.toggle('active'));
+  document.querySel
